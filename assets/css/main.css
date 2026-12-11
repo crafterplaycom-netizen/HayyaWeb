@@ -1,0 +1,270 @@
+:root {
+    --primary-color: #39DBBF;
+    /* Premium Cyan from Dark Mode */
+    --primary-dark: #1e40af;
+    --accent-color: #ef4444;
+    /* Red for Live/Hot */
+    --bg-color: #0e1019;
+    --bg-color-v2: #0e101988;
+    --card-bg: #151825;
+    --card-bg-v2: #191D2D;
+    --text-primary: #f8fafc;
+    --text-secondary: #BFC3D4;
+    --border-color: #33415536;
+    --border-color-v2: #334155de;
+    --yssColor: #5d87ff;
+
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --chat-gradient: linear-gradient(to left, #7C569A, #4766C4);
+    --font-family: 'Tajawal', sans-serif;
+    --transition: all 0.3s ease;
+}
+
+[data-theme="light"] {
+    --bg-color: #f8f9fc;
+    --bg-color-v2: #f3f4f688;
+    --card-bg: #ffffff;
+    --card-bg-v2: #e3e5f0;
+    --text-primary: #0E1019;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* Firefox Support */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) var(--bg-color);
+}
+
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Loading Spinner */
+.loading-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--bg-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Modern Toast Notification */
+#toast-notification {
+    position: fixed;
+    bottom: 30px;
+    top: auto;
+    /* Prevent stretching if another style sets top */
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(25, 29, 45, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-primary);
+    padding: 10px;
+    border-radius: 50px;
+    z-index: 9999;
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+#toast-notification.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+#toast-notification i {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+[data-theme="light"] #toast-notification {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Selector Loader UI (Skeleton) */
+.skeleton {
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.03) 25%,
+            rgba(255, 255, 255, 0.08) 50%,
+            rgba(255, 255, 255, 0.03) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: var(--radius-md);
+}
+
+[data-theme="light"] .skeleton {
+    background: linear-gradient(90deg,
+            rgba(0, 0, 0, 0.03) 25%,
+            rgba(0, 0, 0, 0.08) 50%,
+            rgba(0, 0, 0, 0.03) 75%);
+    background-size: 200% 100%;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Visibility / Reveal on Scroll */
+.v-scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    visibility: hidden;
+}
+
+.v-scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+/* Premium Selector UI */
+.premium-selector {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 3px;
+    gap: 4px;
+    box-shadow: var(--shadow-sm);
+    z-index: 1;
+}
+
+.selector-pill {
+    position: absolute;
+    background: var(--yssColor);
+    border-radius: var(--radius-md);
+    opacity: 0;
+    transition: opacity 0.2s ease, all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: -1;
+}
+
+.premium-selector:not(.selector-ready) .selector-pill {
+    display: none;
+}
+
+.selector-item {
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    background: transparent;
+}
+
+.selector-item:hover {
+    color: var(--text-primary);
+}
+
+.selector-item.active {
+    color: var(--text-primary);
+}
+
+.premium-selector:not(.selector-ready) .selector-item.active {
+    background: var(--yssColor);
+    color: #0e1019;
+    box-shadow: 0 4px 14px rgba(71, 109, 255, 0.25);
+}
+
+/* Glassmorphism variation */
+.premium-selector.glass {
+    background: var(--card-bg);
+    padding: 4px;
+    border: none;
+    border-radius: calc(var(--radius-md) + 4px);
+}

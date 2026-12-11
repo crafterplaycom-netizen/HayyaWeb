@@ -1,0 +1,968 @@
+/* Team Switcher */
+.lineup-switcher {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin: 0 auto 2rem;
+    background: var(--bg-color);
+    border-radius: 50px;
+    padding: 0;
+    border: none;
+    width: fit-content;
+}
+
+.switcher-btn {
+    padding: 0.7rem;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    position: relative;
+    font-family: inherit;
+}
+
+.switcher-btn.active {
+    background: var(--primary-color);
+    color: var(--bg-color);
+}
+
+
+/* Pitch Styling */
+.pitch-container {
+    padding: 2rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pitch-wrapper {
+    position: relative;
+    /* Background removed, using img .pitch-bg-img now */
+    border-radius: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    width: calc(100% + 3rem);
+}
+
+/* Pitch Overlay (Darkening) */
+.pitch-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.2) 20%, rgba(0, 0, 0, 0.6) 100%);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.pitch-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    /* Use fill to match container exactly */
+    z-index: 0;
+}
+
+.pitch-team-half {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+}
+
+/* Horizontal for PC & iPad */
+@media (min-width: 769px) {
+    .pitch-wrapper {
+        width: calc(100% + 3rem);
+        aspect-ratio: 1.6 / 1;
+    }
+
+    /* Rotate background image 90deg for horizontal logic */
+    .pitch-bg-img {
+        width: 62.5%;
+        /* 1 / 1.6 aspect ratio correction */
+        height: 160%;
+        /* 1.6 aspect correction */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-90deg);
+    }
+}
+
+/* Vertical for Mobile */
+@media (max-width: 768px) {
+    .pitch-wrapper {
+        width: calc(100% + 3rem);
+        aspect-ratio: 1 / 1.5;
+        /* Vertical aspect */
+    }
+
+    .pitch-bg-img {
+        /* Default Vertical */
+        width: 100%;
+        height: 100%;
+        transform: none;
+    }
+}
+
+.coach-banner {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+    text-align: center;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.captain-badge {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background: #fbbf24;
+    color: #000;
+    font-size: 0.65rem;
+    font-weight: 900;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 5;
+}
+
+.goal-icon-mini {
+    color: var(--primary-color);
+    font-size: 0.8rem;
+}
+
+.empty-msg {
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 1rem;
+    font-style: italic;
+}
+
+
+
+/* Player Node with Image */
+.player-node {
+    position: absolute;
+    width: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.player-node:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    z-index: 100;
+    /* High z-index to ensure tooltip is visible */
+}
+
+/* Player Tooltip */
+.player-tooltip {
+    position: absolute;
+    bottom: 115%;
+    /* Position above the player */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.1rem 0.3rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.2),
+        0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 110;
+}
+
+.player-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(15, 23, 42, 0.95) transparent transparent transparent;
+}
+
+.player-node:hover .player-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.tooltip-num {
+    background: var(--yssColor);
+    color: white;
+    font-weight: 800;
+    font-size: 0.7rem;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    padding: 0 3px;
+}
+
+.tooltip-name {
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.2px;
+}
+
+/* Player Node Extras */
+.player-visual {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.goal-count {
+    position: absolute;
+    right: -8px;
+    top: -5px;
+    background: #000;
+    color: #fff;
+    font-size: 0.55rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+}
+
+.event-badge {
+    position: absolute;
+    min-width: 20px;
+    height: 20px;
+    background: #1b1b1b;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    padding: 0 4px;
+    gap: -1px;
+}
+
+
+.event-badge.scoring-badge {
+    bottom: -6px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.goal-icon {
+    font-size: 0.7rem;
+    color: #22c55e;
+}
+
+.badge-separator {
+    width: 1px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0 5px;
+    display: inline-block;
+}
+
+/* Card Badge (Circular Wrapper) */
+.event-badge.card-circle {
+    bottom: 10px;
+    right: -12px;
+    /* Base .event-badge handles circle shape and background */
+}
+
+/* Inner Card Shape */
+.inner-card {
+    width: 9px;
+    height: 13px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.inner-card.yellow {
+    background: #fbbf24;
+}
+
+.inner-card.red {
+    background: #ef4444;
+}
+
+.event-badge.substitution {
+    bottom: 12px;
+    left: -12px;
+}
+
+.event-badge.substitution i {
+    font-size: 0.65rem;
+}
+
+.sub-in-icon {
+    color: #22c55e;
+}
+
+.sub-out-icon {
+    color: #ef4444;
+}
+
+.player-img-container {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.player-number-over {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 20px;
+    height: 20px;
+    background: var(--primary-color);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 800;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.player-name-lineup {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 1);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 2px 8px;
+    /* Slightly more padding for aesthetics */
+    border-radius: 20px;
+    white-space: nowrap;
+    max-width: 85px;
+    /* Refined base width */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.player-num-small-pitch {
+    font-size: 0.6rem;
+    font-weight: 600;
+    margin-right: 3px;
+    opacity: 0.6;
+}
+
+/* Substitute Lists */
+/* Unified Comparison Section */
+.comparison-section {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    color: var(--text-primary);
+    position: relative;
+}
+
+.comparison-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 20%, rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0) 100%);
+}
+
+.comparison-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.comparison-header .section-title {
+    justify-self: start;
+}
+
+.comparison-header .logos-row {
+    justify-self: center;
+}
+
+/* Separator between blocks (Substitutes, Injuries, Suspensions) */
+.comparison-block+.comparison-block {
+    margin-top: 3rem;
+    position: relative;
+}
+
+.comparison-block+.comparison-block::before {
+    content: "";
+    position: absolute;
+    top: -1.5rem;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 20%, rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0) 100%);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.6;
+}
+
+.logos-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    /* Wide gap like in image */
+}
+
+.logos-row img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.comparison-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    padding-top: 1rem;
+}
+
+/* Vertical Separator Line */
+.comparison-list::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 20%, rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0) 100%);
+    transform: translateX(-50%);
+}
+
+.bench-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.5rem, 4vw, 2rem);
+    align-items: center;
+    padding: 0.2rem 0;
+}
+
+.bench-row:last-child {
+    border-bottom: none;
+}
+
+.bench-player {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.bench-player.home {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.bench-player.away {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.bench-player.empty {
+    height: 40px;
+}
+
+.p-info {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+    min-width: 0;
+}
+
+.bench-player.home .p-info {
+    flex-direction: row;
+}
+
+.bench-player.away .p-info {
+    flex-direction: row;
+}
+
+.p-name {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+
+.p-num {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+}
+
+.p-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    /* background: var(--card-bg-light); */
+    /* Removed background to look cleaner like image */
+    overflow: visible;
+    /* For badges */
+    position: relative;
+    flex-shrink: 0;
+}
+
+.p-img img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg-color);
+}
+
+/* Mini Events for Bench */
+.mini-event {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 16px;
+    height: 16px;
+    background: #1b1b1b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    border: 1px solid var(--border-color);
+}
+
+.mini-event.goal {
+    color: #22c55e;
+}
+
+.mini-event.sub {
+    color: #fff;
+}
+
+.mini-event.card.red {
+    background: #ef4444;
+    border: none;
+}
+
+.mini-event.card.yellow {
+    background: #fbbf24;
+    border: none;
+}
+
+/* Empty messages for comparison list */
+.empty-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    grid-column: 1 / -1;
+}
+
+.empty-msg {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 1rem;
+}
+
+.empty-msg-small {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.bench-player.home.empty {
+    justify-content: flex-end;
+}
+
+.bench-player.away.empty {
+    justify-content: flex-start;
+}
+
+/* Split layout when one side is empty */
+.comparison-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    position: relative;
+}
+
+.comparison-split::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 20%, rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0) 100%);
+    transform: translateX(-50%);
+}
+
+.empty-side {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.empty-side.home {
+    justify-content: flex-end;
+}
+
+.empty-side.away {
+    justify-content: flex-start;
+}
+
+.players-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.single-player-row {
+    display: flex;
+}
+
+.players-side.home .single-player-row {
+    justify-content: flex-end;
+}
+
+.players-side.away .single-player-row {
+    justify-content: flex-start;
+}
+
+@media (max-width: 480px) {
+    .logos-row {
+        gap: 2rem;
+    }
+
+    .bench-row {
+        gap: 1rem;
+    }
+
+    .p-name {
+        font-size: 0.85rem;
+    }
+}
+
+.player-img-mini {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    object-fit: cover;
+}
+
+.player-name-text {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+}
+
+.player-num-tag {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.player-list-events {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.list-event-icon {
+    font-size: 0.7rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.list-event-icon.goal {
+    color: #fff;
+}
+
+.list-event-icon.assist {
+    color: #3b82f6;
+}
+
+.list-event-icon.sub-in {
+    color: #22c55e;
+}
+
+.list-event-icon.sub-out {
+    color: #ef4444;
+}
+
+.list-event-card {
+    width: 8px;
+    height: 12px;
+    border-radius: 1px;
+}
+
+.list-event-card.yellow {
+    background: #fbbf24;
+}
+
+.list-event-card.red {
+    background: #ef4444;
+}
+
+.captain-tag-mini {
+    color: #fbbf24;
+    font-size: 0.65rem;
+    font-weight: 900;
+    margin-right: 6px;
+    background: rgba(251, 191, 36, 0.1);
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
+/* Team & Coach Header Info */
+.team-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0rem;
+    padding: 1rem 1.5rem;
+    border-radius: 0;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    width: calc(100% + 3rem);
+}
+
+
+[data-theme="dark"] .team-header-info {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Common Identity Styles */
+.team-identity,
+.coach-identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.coach-identity {
+    /* Standard flex row */
+    text-align: left;
+}
+
+/* Logo Wrappers */
+.team-logo-wrapper img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.coach-img-wrapper {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.coach-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.coach-img-wrapper i {
+    font-size: 1.6rem;
+    color: var(--text-secondary);
+}
+
+/* Meta Text */
+.team-meta,
+.coach-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.meta-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.formation-badge {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+    font-family: inherit;
+}
+
+.coach-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+
+/* Responsive */
+/* Responsive */
+@media (max-width: 768px) {
+    .team-header-info {
+        flex-direction: row !important;
+        /* Keep desktop style */
+        justify-content: space-between;
+        padding: 0.75rem 1rem !important;
+        gap: 0.5rem;
+    }
+
+    .team-identity,
+    .coach-identity {
+        width: auto !important;
+        gap: 0.5rem !important;
+    }
+
+    /* Scaling down for all elements */
+    .team-logo-wrapper img,
+    .coach-img-wrapper {
+        width: clamp(30px, 8vw, 40px) !important;
+        height: clamp(30px, 8vw, 40px) !important;
+    }
+
+    .formation-badge {
+        font-size: clamp(0.9rem, 4vw, 1.2rem) !important;
+    }
+
+    .coach-name {
+        font-size: clamp(0.85rem, 3.5vw, 1rem) !important;
+        max-width: 90px !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .meta-label {
+        font-size: 0.65rem !important;
+    }
+
+    .coach-identity {
+        flex-direction: row !important;
+        /* Standard row */
+        text-align: left !important;
+    }
+
+    .coach-identity .coach-meta {
+        align-items: flex-start !important;
+        text-align: left !important;
+    }
+
+    /* Smaller switcher buttons */
+    .switcher-btn {
+        min-width: 120px !important;
+        padding: 0.5rem !important;
+        font-size: 0.95rem !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .p-name {
+        font-size: 0.85rem !important;
+        max-width: 100% !important;
+        flex-shrink: 1;
+    }
+
+    .player-name-lineup {
+        max-width: 65px !important;
+        font-size: 0.65rem !important;
+    }
+
+    .team-identity,
+    .coach-identity {
+        gap: 0.3rem !important;
+    }
+}

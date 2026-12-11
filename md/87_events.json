@@ -1,0 +1,182 @@
+[
+    {
+        "match_id": "87",
+        "event_type": "GOAL",
+        "event_minute": "21",
+        "team_side": "home",
+        "player_name": "ويليام ساليبا",
+        "player_name_secondary": "غابرييل ماجاليس",
+        "event_details": "هدف",
+        "event_order": 0
+    },
+    {
+        "match_id": "87",
+        "event_type": "OWN_GOAL",
+        "event_minute": "45+3",
+        "team_side": "away",
+        "player_name": "بييرو هينكابي",
+        "player_name_secondary": "",
+        "event_details": "هدف في مرماه",
+        "event_order": 1
+    },
+    {
+        "match_id": "87",
+        "event_type": "SUBSTITUTION",
+        "event_minute": "56",
+        "team_side": "home",
+        "player_name": "لياندرو تروسارد",
+        "player_name_secondary": "غابرييل مارتينيلي",
+        "event_details": "تبديل لاعب",
+        "event_order": 2
+    },
+    {
+        "match_id": "87",
+        "event_type": "CARD_YELLOW",
+        "event_minute": "59",
+        "team_side": "away",
+        "player_name": "كول بالمر",
+        "player_name_secondary": "",
+        "event_details": "بطاقة صفراء",
+        "event_order": 3
+    },
+    {
+        "match_id": "87",
+        "event_type": "CARD_YELLOW",
+        "event_minute": "65",
+        "team_side": "away",
+        "player_name": "جوريل هاتو",
+        "player_name_secondary": "",
+        "event_details": "بطاقة صفراء",
+        "event_order": 4
+    },
+    {
+        "match_id": "87",
+        "event_type": "GOAL",
+        "event_minute": "66",
+        "team_side": "home",
+        "player_name": "يوريان تمبر",
+        "player_name_secondary": "ديكلان رايس",
+        "event_details": "هدف",
+        "event_order": 5
+    },
+    {
+        "match_id": "87",
+        "event_type": "CARD_YELLOW",
+        "event_minute": "68",
+        "team_side": "away",
+        "player_name": "بيدرو نيتو",
+        "player_name_secondary": "",
+        "event_details": "بطاقة صفراء",
+        "event_order": 6
+    },
+    {
+        "match_id": "87",
+        "event_type": "CARD_RED",
+        "event_minute": "70",
+        "team_side": "away",
+        "player_name": "بيدرو نيتو",
+        "player_name_secondary": "",
+        "event_details": "بطاقة حمراء",
+        "event_order": 7
+    },
+    {
+        "match_id": "87",
+        "event_type": "CARD_YELLOW",
+        "event_minute": "75",
+        "team_side": "home",
+        "player_name": "غابرييل ماجاليس",
+        "player_name_secondary": "",
+        "event_details": "بطاقة صفراء",
+        "event_order": 8
+    },
+    {
+        "match_id": "87",
+        "event_type": "SUBSTITUTION",
+        "event_minute": "76",
+        "team_side": "home",
+        "player_name": "ديكلان رايس",
+        "player_name_secondary": "كريستيان نورغارد",
+        "event_details": "تبديل لاعب",
+        "event_order": 9
+    },
+    {
+        "match_id": "87",
+        "event_type": "SUBSTITUTION",
+        "event_minute": "76",
+        "team_side": "home",
+        "player_name": "فيكتور غيوكيرس",
+        "player_name_secondary": "كاي هافيرتز",
+        "event_details": "تبديل لاعب",
+        "event_order": 10
+    },
+    {
+        "match_id": "87",
+        "event_type": "SUBSTITUTION",
+        "event_minute": "76",
+        "team_side": "away",
+        "player_name": "جوريل هاتو",
+        "player_name_secondary": "مالو غوستو",
+        "event_details": "تبديل لاعب",
+        "event_order": 11
+    },
+    {
+        "match_id": "87",
+        "event_type": "SUBSTITUTION",
+        "event_minute": "76",
+        "team_side": "away",
+        "player_name": "أندري سانتوس",
+        "player_name_secondary": "روميو لافيا",
+        "event_details": "تبديل لاعب",
+        "event_order": 12
+    },
+    {
+        "match_id": "87",
+        "event_type": "CARD_YELLOW",
+        "event_minute": "79",
+        "team_side": "away",
+        "player_name": "إنزو فرنانديز",
+        "player_name_secondary": "",
+        "event_details": "بطاقة صفراء",
+        "event_order": 13
+    },
+    {
+        "match_id": "87",
+        "event_type": "SUBSTITUTION",
+        "event_minute": "85",
+        "team_side": "away",
+        "player_name": "إنزو فرنانديز",
+        "player_name_secondary": "ليام ديلاب",
+        "event_details": "تبديل لاعب",
+        "event_order": 14
+    },
+    {
+        "match_id": "87",
+        "event_type": "SUBSTITUTION",
+        "event_minute": "86",
+        "team_side": "away",
+        "player_name": "كول بالمر",
+        "player_name_secondary": "أليخاندرو جارناتشو",
+        "event_details": "تبديل لاعب",
+        "event_order": 15
+    },
+    {
+        "match_id": "87",
+        "event_type": "SUBSTITUTION",
+        "event_minute": "90",
+        "team_side": "away",
+        "player_name": "مامادو سار",
+        "player_name_secondary": "توسين أدارابيويو",
+        "event_details": "تبديل لاعب",
+        "event_order": 16
+    },
+    {
+        "match_id": "87",
+        "event_type": "GOAL_VAR_CANCELLED",
+        "event_minute": "90+5",
+        "team_side": "away",
+        "player_name": "ليام ديلاب",
+        "player_name_secondary": "",
+        "event_details": "هدف ملغي",
+        "event_order": 17
+    }
+]

@@ -1,0 +1,209 @@
+# Custom Error Pages - handled by rewrite fallback below
+# ErrorDocument cannot use dynamic paths, so we use a RewriteRule catch-all instead
+
+# Security Headers
+<IfModule mod_headers.c>
+    # Prevent Clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+    
+    # Prevent MIME Sniffing
+    Header set X-Content-Type-Options "nosniff"
+    
+    # Enable XSS Protection
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Referrer Policy
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Remove Server Header (security through obscurity)
+    Header unset Server
+    Header unset X-Powered-By
+    
+    # Agent Discovery - Link headers (RFC 8288, RFC 9727)
+    Header append Link "</.well-known/api-catalog>; rel=\"api-catalog\"" "expr=%{REQUEST_URI} =~ m#^(/|/index\.php|/home|/HayyaWeb/?|/HayyaWeb/index\.php|/HayyaWeb/home)$#"
+    Header append Link "</free-api>; rel=\"service-doc\"" "expr=%{REQUEST_URI} =~ m#^(/|/index\.php|/home|/HayyaWeb/?|/HayyaWeb/index\.php|/HayyaWeb/home)$#"
+    Header append Link "</sitemap.xml>; rel=\"describedby\"" "expr=%{REQUEST_URI} =~ m#^(/|/index\.php|/home|/HayyaWeb/?|/HayyaWeb/index\.php|/HayyaWeb/home)$#"
+</IfModule>
+
+# Disable Directory Listing
+Options -Indexes
+
+# Prevent Access to Sensitive Files
+# Block dotfiles but allow .well-known (RFC 8615)
+<FilesMatch "^\.(?!well-known)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "\.(sql|log|yml|yaml|env|ini|config)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect against SQL Injection in URLs
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # ── .well-known URI Handler (RFC 8615) ──
+    # Serve static SKILL.md files directly from .well-known/agent-skills/
+    RewriteCond %{REQUEST_URI} ^/(HayyaWeb/)?\.well-known/agent-skills/.+/SKILL\.md$ [NC]
+    RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI} -f
+    RewriteRule .* - [L,T=text/markdown]
+    
+    # Route all other .well-known/* requests to the PHP handler
+    RewriteRule ^\.well-known/(.+)$ well-known-handler.php?wk_path=$1 [L,QSA]
+    
+    # Dynamic Sitemap — route sitemap.xml to PHP generator
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+    
+    # Dynamic Base Path: detect localhost vs production
+    # Default: production (no base path)
+    RewriteRule ^ - [E=BASE_URL:]
+    # Override for localhost
+    RewriteCond %{HTTP_HOST} ^localhost [NC,OR]
+    RewriteCond %{HTTP_HOST} ^127\.0\.0\.1 [NC]
+    RewriteRule ^ - [E=BASE_URL:/HayyaWeb]
+    
+    # Home Page URL Rewrite
+    RewriteRule ^home$ index.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*index\.php [NC]
+    RewriteRule ^index\.php$ %{ENV:BASE_URL}/home [R=301,L]
+
+    # News Page URL Rewrite
+    RewriteRule ^news$ news.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*news\.php [NC]
+    RewriteRule ^news\.php$ %{ENV:BASE_URL}/news [R=301,L]
+
+    # Standings Page URL Rewrite
+    RewriteRule ^standings$ standings.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*standings\.php [NC]
+    RewriteRule ^standings\.php$ %{ENV:BASE_URL}/standings [R=301,L]
+
+    # App Page URL Rewrite
+    RewriteRule ^app$ app.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*app\.php [NC]
+    RewriteRule ^app\.php$ %{ENV:BASE_URL}/app [R=301,L]
+
+    # Free-API Page URL Rewrite
+    RewriteRule ^free-api$ free-api.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*free-api\.php [NC]
+    RewriteRule ^free-api\.php$ %{ENV:BASE_URL}/free-api [R=301,L]
+
+    # About Page URL Rewrite
+    RewriteRule ^about$ about.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*about\.php [NC]
+    RewriteRule ^about\.php$ %{ENV:BASE_URL}/about [R=301,L]
+
+    # Contact Page URL Rewrite
+    RewriteRule ^contact$ contact.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*contact\.php [NC]
+    RewriteRule ^contact\.php$ %{ENV:BASE_URL}/contact [R=301,L]
+
+    # Privacy Page URL Rewrite
+    RewriteRule ^privacy$ privacy.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*privacy\.php [NC]
+    RewriteRule ^privacy\.php$ %{ENV:BASE_URL}/privacy [R=301,L]
+
+    # Login Page URL Rewrite
+    RewriteRule ^login/?$ login/login.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*login/login\.php [NC]
+    RewriteRule ^login/login\.php$ %{ENV:BASE_URL}/login [R=301,L]
+
+    # Register Page URL Rewrite
+    RewriteRule ^register/?$ login/register.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*login/register\.php [NC]
+    RewriteRule ^login/register\.php$ %{ENV:BASE_URL}/register [R=301,L]
+
+    # Dashboard Page URL Rewrite
+    RewriteRule ^dashboard$ %{ENV:BASE_URL}/dashboard/ [R=301,L]
+    RewriteRule ^dashboard/$ dashboard/index.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*dashboard/index\.php [NC]
+    RewriteRule ^dashboard/index\.php$ %{ENV:BASE_URL}/dashboard/ [R=301,L]
+
+    # Logout URL Rewrite
+    RewriteRule ^logout$ login/logout.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*login/logout\.php [NC]
+    RewriteRule ^login/logout\.php$ %{ENV:BASE_URL}/logout [R=301,L]
+    
+    # API Proxy Rewrite
+    RewriteRule ^api$ api.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*api\.php [NC]
+    RewriteRule ^api\.php$ %{ENV:BASE_URL}/api [R=301,L]
+    
+    # API Config Rewrite
+    RewriteRule ^api-config$ api-config.php [L,QSA]
+    RewriteCond %{THE_REQUEST} \s/+(?:[^/]+/)*api-config\.php [NC]
+    RewriteRule ^api-config\.php$ %{ENV:BASE_URL}/api-config [R=301,L]
+    
+    # Match Details SEO Friendly URLs
+    RewriteRule ^live-([a-z0-9\-]+-vs-[a-z0-9\-]+-\d{2}-\d{2}-\d{4})$ match-details.php?slug=live-$1 [L,QSA]
+    
+    # News Details SEO Friendly URLs
+    RewriteRule ^news-([a-z0-9\-]+)$ news-details.php?slug=news-$1 [L,QSA]
+
+    # Standings SEO Friendly URLs
+    RewriteRule ^standings-([a-z0-9\-]+)$ standings.php?slug=standings-$1 [L,QSA]
+    
+    # Block SQL Injection attempts
+    RewriteCond %{QUERY_STRING} [a-zA-Z0-9_]=http:// [OR]
+    RewriteCond %{QUERY_STRING} [a-zA-Z0-9_]=(\.\.//?)+ [OR]
+    RewriteCond %{QUERY_STRING} [a-zA-Z0-9_]=/([a-z0-9_.]//?)+ [NC,OR]
+    RewriteCond %{QUERY_STRING} \=PHP[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} [NC,OR]
+    RewriteCond %{QUERY_STRING} (\.\./|\.\.) [OR]
+    RewriteCond %{QUERY_STRING} ftp\: [NC,OR]
+    RewriteCond %{QUERY_STRING} http\: [NC,OR]
+    RewriteCond %{QUERY_STRING} https\: [NC,OR]
+    RewriteCond %{QUERY_STRING} \=\|w\| [NC,OR]
+    RewriteCond %{QUERY_STRING} ^(.*)/self/(.*)$ [NC,OR]
+    RewriteCond %{QUERY_STRING} ^(.*)cPath=http://(.*)$ [NC,OR]
+    RewriteCond %{QUERY_STRING} (\<|%3C).*script.*(\>|%3E) [NC,OR]
+    RewriteCond %{QUERY_STRING} (<|%3C)([^s]*s)+cript.*(>|%3E) [NC,OR]
+    RewriteCond %{QUERY_STRING} (\<|%3C).*iframe.*(\>|%3E) [NC,OR]
+    RewriteCond %{QUERY_STRING} (<|%3C)([^i]*i)+frame.*(>|%3E) [NC,OR]
+    RewriteCond %{QUERY_STRING} base64_encode.*\(.*\) [NC,OR]
+    RewriteCond %{QUERY_STRING} base64_(en|de)code[^(]*\([^)]*\) [NC,OR]
+    RewriteCond %{QUERY_STRING} GLOBALS(=|\[|\%[0-9A-Z]{0,2}) [OR]
+    RewriteCond %{QUERY_STRING} _REQUEST(=|\[|\%[0-9A-Z]{0,2}) [OR]
+    RewriteCond %{QUERY_STRING} ^.*(\[|\]|\(|\)|<|>).* [NC,OR]
+    RewriteCond %{QUERY_STRING} (NULL|OUTFILE|LOAD_FILE) [OR]
+    RewriteCond %{QUERY_STRING} (\./|\../|\.../)+(motd|etc|bin) [NC,OR]
+    RewriteCond %{QUERY_STRING} (localhost|loopback|127\.0\.0\.1) [NC,OR]
+    RewriteCond %{QUERY_STRING} (<|>|'|%0A|%0D|%27|%3C|%3E|%00) [NC,OR]
+    RewriteCond %{QUERY_STRING} concat[^\(]*\( [NC,OR]
+    RewriteCond %{QUERY_STRING} union([^s]*s)+elect [NC,OR]
+    RewriteCond %{QUERY_STRING} union([^a]*a)+ll([^s]*s)+elect [NC,OR]
+    RewriteCond %{QUERY_STRING} (;|<|>|'|"|\)|%0A|%0D|%22|%27|%3C|%3E|%00).*(/\*|union|select|insert|drop|delete|update|cast|create|char|convert|alter|declare|order|script|set|md5|benchmark|encode) [NC]
+    RewriteRule ^(.*)$ - [F,L]
+    
+    # Fallback 404 handler (replaces ErrorDocument - works in both environments)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . 404.php [L]
+</IfModule>
+
+# Limit File Upload Size (10MB)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>
+
+# Enable GZIP Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Browser Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>

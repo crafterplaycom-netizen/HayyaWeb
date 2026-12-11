@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+Allow: /.well-known/
+
+# Content Signals - AI content usage preferences (IETF draft-romm-aipref-contentsignals)
+Content-Signal: ai-train=no, search=yes, ai-input=no
+
+# Disallow sensitive system files
+Disallow: /init.php
+Disallow: /db.php
+Disallow: /api-config.php
+Disallow: /track_visitor.php
+Disallow: /session_security.php
+Disallow: /well-known-handler.php
+Disallow: /sitemap.php
+Disallow: /dashboard/
+Disallow: /md/
+Disallow: /assets/css/
+Disallow: /assets/js/
+Disallow: /api_*.php
+Disallow: /update_*.php
+
+# Sitemap location
+Sitemap: https://hayachoout.space/sitemap.xml

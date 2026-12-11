@@ -1,0 +1,377 @@
+:root {
+    --card-bg-var: transparent;
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.auth-screen {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+
+.auth-split-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* Side Layouts */
+.auth-side,
+.promo-side {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+}
+
+.auth-side {
+    flex: 0 0 35%;
+    background-color: var(--bg-color);
+    z-index: 2;
+}
+
+.promo-side {
+    flex: 1;
+    /* Takes the remaining 65% */
+    background: url('../images/teran-login.jpg') no-repeat center center / cover;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.promo-side::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(to right, var(--bg-color) 5%, rgba(14, 16, 25, 0.6) 50%, transparent 100%),
+        linear-gradient(to top, var(--bg-color) 0%, rgba(14, 16, 25, 0.4) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+.promo-side::before {
+    content: '';
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(to right, var(--primary-color), transparent);
+    transform: rotate(45deg);
+}
+
+/* Form Styles */
+.auth-form-container {
+    width: 100%;
+    max-width: 400px;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.auth-logo img {
+    height: 45px;
+    margin-bottom: 1.5rem;
+}
+
+.login-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i:not(.toggle-password) {
+    position: absolute;
+    right: 18px;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+.toggle-password {
+    position: absolute;
+    left: 18px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.3s;
+    user-select: none;
+    z-index: 5;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 45px 14px 50px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 4px rgba(57, 219, 191, 0.1);
+}
+
+.auth-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 2rem;
+}
+
+.forgot-pass a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+}
+
+.forgot-pass a:hover {
+    color: var(--primary-color);
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 50px;
+    color: #0e1019;
+    font-weight: 700;
+    font-family: var(--font-family) !important;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(57, 219, 191, 0.2);
+}
+
+/* Social Login */
+.google-login-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.google-login-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.google-login-btn i {
+    font-size: 1.2rem;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.auth-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+    margin-right: 5px;
+}
+
+/* Promo Side Content */
+.promo-content {
+    max-width: 500px;
+    text-align: center;
+    animation: fadeIn 1s ease;
+    z-index: 10;
+    padding: 0 1rem;
+}
+
+.promo-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 5px 15px rgba(57, 219, 191, 0.3);
+}
+
+.promo-text {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #f8fafc;
+    margin-bottom: 3rem;
+    opacity: 0.95;
+    font-weight: 500;
+}
+
+.store-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.store-btn {
+    background: rgba(30, 41, 59, 0.4);
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+    min-width: 170px;
+}
+
+.store-btn i {
+    font-size: 1.8rem;
+}
+
+.store-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+}
+
+.store-text span {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    opacity: 0.7;
+    font-weight: 500;
+}
+
+.store-text strong {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.store-btn:hover {
+    transform: translateY(-5px);
+    background: rgba(30, 41, 59, 0.8);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Alerts */
+.alert {
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-danger {
+    background: rgba(255, 75, 75, 0.1);
+    border: 1px solid rgba(255, 75, 75, 0.2);
+    color: #ff4b4b;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .promo-side {
+        display: none;
+    }
+
+    .auth-side {
+        flex: 1;
+        width: 100%;
+        background: linear-gradient(to bottom,
+                var(--bg-color) 0%,
+                var(--bg-color) 30%,
+                rgba(14, 16, 25, 0.795) 50%,
+                var(--bg-color) 70%,
+                var(--bg-color) 100%),
+            url('../images/teran-login.jpg') no-repeat center center / cover;
+        position: relative;
+    }
+
+    .auth-form-container {
+        padding: 2.5rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-form-container {
+        padding: 0 10px;
+    }
+
+    .login-title {
+        font-size: 1.7rem;
+    }
+}
